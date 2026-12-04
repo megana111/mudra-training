@@ -1,0 +1,44 @@
+/* AI disclosure: this file was written with the help of Claude (an AI assistant from Anthropic), from my requirements. See DESIGN.md. */
+
+/* styles.css: the few custom styles we add on top of Bootstrap. */
+
+/* Cards on the Learn page act like buttons, so show a hand cursor when hovering. */
+.mudra-card {
+    cursor: pointer;
+}
+
+/* Make the card slightly bigger when hovered, as a hint that it can be clicked. */
+.mudra-card:hover {
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Photos on the Learn cards: fixed height, and "contain" shows the whole photo without cutting it off. */
+.mudra-photo {
+    height: 200px;
+    object-fit: contain;
+    width: 100%;
+}
+
+/* Gray box shown instead of a photo when a mudra has no photo yet. */
+.photo-placeholder {
+    align-items: center;
+    background-color: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    font-size: 1.25rem;
+    height: 200px;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Meanings start hidden. script.js shows them when the card is clicked. */
+.meanings {
+    display: none;
+}
+
+/* Big photo on the quiz and answer pages. */
+.quiz-photo {
+    display: block;
+    max-height: 320px;
+    max-width: 100%;
+}

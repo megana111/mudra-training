@@ -1,0 +1,18 @@
+{# error.html: shown when something goes wrong (made by apology() in helpers.py). #}
+
+{% extends "layout.html" %}
+
+{% block title %}Error{% endblock %}
+
+{% block main %}
+
+    {# Show the error code and the message that app.py passed in. #}
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Error {{ code }}</h4>
+        <p class="mb-0">{{ message }}</p>
+    </div>
+
+    {# A button to go back to the previous page. #}
+    <a class="btn btn-secondary" href="/">Back to home</a>
+
+{% endblock %}
