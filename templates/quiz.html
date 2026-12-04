@@ -1,0 +1,39 @@
+{# quiz.html: shows one quiz question with 4 answer buttons. #}
+
+{% extends "layout.html" %}
+
+{% block title %}Quiz{% endblock %}
+
+{% block main %}
+
+    {# Show the user's current streak of correct answers in a row. #}
+    <p class="text-muted">Current streak: <strong>{{ streak }}</strong></p>
+
+    {# Show a different prompt depending on the kind of question. #}
+    {% if question["type"] == "image" %}
+
+        {# Photo question: show the photo and ask for its name. #}
+        <h2 class="mb-3">Which mudra is this?</h2>
+        <img alt="A mudra to identify" class="quiz-photo mb-4" src="/static/images/{{ question['image'] }}">
+
+    {% else %}
+
+        {# Meaning question: show the meaning in big text and ask for the mudra. #}
+        <h2 class="mb-3">Which mudra can mean:</h2>
+        <p class="display-6 mb-4">"{{ question["prompt"] }}"</p>
+
+    {% endif %}
+
+    {# One form. Each button submits the form and sends its own "value" as "choice". #}
+    <form action="/answer" method="post" class="col-md-6">
+
+        {# Make one button for each of the 4 choices. #}
+        {% for choice in question["choices"] %}
+            <button class="btn btn-outline-primary w-100 mb-2" name="choice" type="submit" value="{{ choice['id'] }}">
+                {{ choice["name"] }}
+            </button>
+        {% endfor %}
+
+    </form>
+
+{% endblock %}

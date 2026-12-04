@@ -1,0 +1,47 @@
+{# answer.html: tells the user if they were right, and teaches them about the mudra. #}
+
+{% extends "layout.html" %}
+
+{% block title %}Result{% endblock %}
+
+{% block main %}
+
+    {# correct is 1 for right and 0 for wrong (set in app.py). #}
+    {% if correct == 1 %}
+
+        {# Green box for a right answer. #}
+        <div class="alert alert-success" role="alert">
+            <strong>Correct!</strong> Streak: {{ streak }}
+        </div>
+
+    {% else %}
+
+        {# Red box for a wrong answer. #}
+        <div class="alert alert-danger" role="alert">
+            <strong>Not quite.</strong> The answer was {{ mudra["name"] }}. Streak reset to 0.
+        </div>
+
+    {% endif %}
+
+    {# A mini lesson about the correct mudra. #}
+    <h2>{{ mudra["name"] }} <small class="text-muted">({{ mudra["english"] }})</small></h2>
+
+    {# Show the photo if this mudra has one. #}
+    {% if mudra["image"] != "" %}
+        <img alt="{{ mudra['name'] }} mudra" class="quiz-photo my-3" src="/static/images/{{ mudra['image'] }}">
+    {% endif %}
+
+    <p class="mb-1">It can mean:</p>
+    <ul>
+
+        {# One bullet per meaning. #}
+        {% for meaning in meanings %}
+            <li>{{ meaning["text"] }}</li>
+        {% endfor %}
+
+    </ul>
+
+    {# "Next question" keeps the same quiz mode the user was playing. #}
+    <a class="btn btn-primary" href="/quiz?mode={{ mode }}">Next question</a>
+
+{% endblock %}
