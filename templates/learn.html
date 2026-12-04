@@ -1,0 +1,72 @@
+{# learn.html: a card for every mudra. Click a card to show or hide its meanings. #}
+
+{% extends "layout.html" %}
+
+{% block title %}Learn{% endblock %}
+
+{% block main %}
+
+    <h1 class="mb-3">Learn the mudras</h1>
+    <p>Click a card to show its meanings. Type in the box to search by name or by meaning (try "river").</p>
+
+    {# The search box. static/script.js watches it for typing. #}
+    <input autocomplete="off" class="form-control mb-4" id="search" placeholder="Search..." type="text">
+
+    {# A Bootstrap row. "g-3" puts space between the cards. #}
+    <div class="row g-3">
+
+        {# Loop over every mudra that app.py sent us. #}
+        {% for mudra in mudras %}
+
+            {# Each mudra gets one column. On phones 2 per row, on big screens 4 per row. #}
+            <div class="col-6 col-md-3 mudra-col">
+
+                {# The card itself. script.js looks for the class "mudra-card". #}
+                <div class="card h-100 mudra-card">
+
+                    {# If this mudra has a photo, show it. #}
+                    {% if mudra["image"] != "" %}
+                        <img alt="{{ mudra['name'] }} mudra" class="mudra-photo" src="/static/images/{{ mudra['image'] }}">
+
+                    {# Otherwise show a gray box with its name, so the layout still looks good. #}
+                    {% else %}
+                        <div class="photo-placeholder">{{ mudra["name"] }}</div>
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        {# The Sanskrit name and its English meaning. #}
+                        <h5 class="card-title mb-0">{{ mudra["name"] }}</h5>
+                        <p class="text-muted">{{ mudra["english"] }}</p>
+
+                        {# The meanings. CSS hides this div until the card is clicked. #}
+                        <div class="meanings">
+                            <ul class="mb-0">
+
+                                {# One bullet per meaning in this mudra's list. #}
+                                {% for meaning in mudra["meanings"] %}
+                                    <li>{{ meaning }}</li>
+                                {% endfor %}
+
+                            </ul>
+
+                            {# Show the photo credit if there is a photo. #}
+                            {% if mudra["image"] != "" %}
+                                <p class="small text-muted mt-2 mb-0">Photo: {{ mudra["source"] }}</p>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endblock %}
+
+{# Load our JavaScript only on this page, after the HTML above exists. #}
+{% block scripts %}
+    <script src="/static/script.js"></script>
+{% endblock %}
