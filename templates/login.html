@@ -1,0 +1,29 @@
+{# login.html: the form for logging in. #}
+
+{% extends "layout.html" %}
+
+{% block title %}Log in{% endblock %}
+
+{% block main %}
+
+    <h1 class="mb-3">Log in</h1>
+
+    {# Sends the username and password to /login with POST. #}
+    <form action="/login" method="post" class="col-md-4">
+
+        {# Username box. #}
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control" name="username" placeholder="Username" type="text">
+        </div>
+
+        {# Password box (characters are hidden). #}
+        <div class="mb-3">
+            <input class="form-control" name="password" placeholder="Password" type="password">
+        </div>
+
+        {# Submit button. #}
+        <button class="btn btn-primary" type="submit">Log in</button>
+
+    </form>
+
+{% endblock %}

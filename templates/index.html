@@ -1,0 +1,66 @@
+{# index.html: the home page. #}
+
+{# Use layout.html as the frame for this page. #}
+{% extends "layout.html" %}
+
+{# Fill in the title block (shown in the browser tab). #}
+{% block title %}Home{% endblock %}
+
+{# Fill in the main block (the page content). #}
+{% block main %}
+
+    {# A big friendly heading and a short explanation. #}
+    <h1 class="mb-3">Mudra Trainer</h1>
+    <p class="lead">
+        Learn the 28 single-hand mudras (asamyuta hastas) of Indian classical dance,
+        then test yourself with quizzes.
+    </p>
+
+    {# Show different buttons depending on whether the user is logged in. #}
+    {% if session["user_id"] %}
+
+        {# Logged in: show the three quiz modes as cards in a row. #}
+        <div class="row g-3 mt-2">
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Photo quiz</h5>
+                        <p class="card-text">See a photo of a mudra and pick its name.</p>
+                        <a class="btn btn-primary" href="/quiz?mode=image">Start</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Meaning quiz</h5>
+                        <p class="card-text">See a meaning (like "river") and pick the mudra.</p>
+                        <a class="btn btn-primary" href="/quiz?mode=meaning">Start</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Smart review</h5>
+                        <p class="card-text">Practice the mudras you miss the most.</p>
+                        <a class="btn btn-primary" href="/quiz?mode=review">Start</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    {# Not logged in: ask them to register or log in. #}
+    {% else %}
+
+        <a class="btn btn-primary me-2" href="/register">Register</a>
+        <a class="btn btn-outline-primary me-2" href="/login">Log in</a>
+        <a class="btn btn-outline-secondary" href="/learn">Just browse the mudras</a>
+
+    {% endif %}
+
+{% endblock %}
