@@ -1,0 +1,44 @@
+{# leaderboard.html: the top 10 users by number of correct answers. #}
+
+{% extends "layout.html" %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block main %}
+
+    <h1 class="mb-3">Leaderboard</h1>
+
+    {# If nobody has answered anything yet, say so. #}
+    {% if not rows %}
+        <p>No answers yet. Be the first!</p>
+    {% else %}
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>User</th>
+                    <th>Correct</th>
+                    <th>Answered</th>
+                    <th>Accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {# One table row for each of the top users. #}
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row["rank"] }}</td>
+                        <td>{{ row["username"] }}</td>
+                        <td>{{ row["right_count"] }}</td>
+                        <td>{{ row["tries"] }}</td>
+                        <td>{{ row["accuracy"] }}%</td>
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    {% endif %}
+
+{% endblock %}

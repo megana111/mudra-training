@@ -1,0 +1,64 @@
+{# stats.html: this user's accuracy for every mudra. #}
+
+{% extends "layout.html" %}
+
+{% block title %}My stats{% endblock %}
+
+{% block main %}
+
+    <h1 class="mb-3">My stats</h1>
+
+    {# Overall numbers across all mudras. #}
+    <p class="lead">
+        {{ total_right }} correct out of {{ total_tries }} answers ({{ overall }}% accuracy).
+    </p>
+
+    {# If the user has not answered anything yet, point them to the quizzes. #}
+    {% if total_tries == 0 %}
+        <p>You have not answered any questions yet. <a href="/quiz?mode=meaning">Try a quiz!</a></p>
+    {% endif %}
+
+    {# A Bootstrap table with one row per mudra. #}
+    <table class="table table-striped">
+
+        {# The header row. #}
+        <thead>
+            <tr>
+                <th>Mudra</th>
+                <th>English</th>
+                <th>Asked</th>
+                <th>Correct</th>
+                <th>Accuracy</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {# Loop over every row that app.py computed. #}
+            {% for row in rows %}
+                <tr>
+                    <td>{{ row["name"] }}</td>
+                    <td>{{ row["english"] }}</td>
+                    <td>{{ row["tries"] }}</td>
+                    <td>{{ row["right_count"] }}</td>
+
+                    {# If never asked, show a dash. Otherwise show the percent. #}
+                    {# Color it: green for 80+, red for under 50 (Bootstrap text colors). #}
+                    <td>
+                        {% if row["tries"] == 0 %}
+                            -
+                        {% elif row["accuracy"] >= 80 %}
+                            <span class="text-success">{{ row["accuracy"] }}%</span>
+                        {% elif row["accuracy"] < 50 %}
+                            <span class="text-danger">{{ row["accuracy"] }}%</span>
+                        {% else %}
+                            {{ row["accuracy"] }}%
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+{% endblock %}
